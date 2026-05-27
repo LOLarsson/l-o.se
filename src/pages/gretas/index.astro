@@ -1,0 +1,24 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import BoatCard from '../../components/BoatCard.astro';
+
+const boats = [
+  { name: 'Greta IV', slug: 'greta-4', type: '', year: '', status: 'current' as const, imageSrc: '/images/greta4/20260509_152353.jpg', imageAlt: 'Greta IV' },
+  { name: 'Greta III', slug: 'greta-3', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta3/great3%20(13).avif', imageAlt: 'Greta III' },
+  { name: 'Greta II', slug: 'greta-2', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta2/IMAG1619.jpg', imageAlt: 'Greta II' },
+  { name: 'Greta', slug: 'greta-1', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta1/DSC_0048.JPG', imageAlt: 'Greta' },
+];
+---
+
+<BaseLayout title="Gretorna" description="Alla mina båtar – alla heter Greta.">
+  <div class="max-w-5xl mx-auto px-6 pt-16 pb-24">
+    <h1 class="font-serif text-4xl text-navy">Gretorna</h1>
+    <p class="mt-4 text-gray-500 max-w-lg">
+      Alla mina båtar har hetat Greta. Här är deras berättelser.
+    </p>
+
+    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {boats.map((boat) => <BoatCard {...boat} />)}
+    </div>
+  </div>
+</BaseLayout>

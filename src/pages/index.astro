@@ -1,0 +1,30 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import BoatCard from '../components/BoatCard.astro';
+
+const boats = [
+  { name: 'Greta IV', slug: 'greta-4', type: '', year: '', status: 'current' as const, imageSrc: '/images/greta4/20260509_152353.jpg', imageAlt: 'Greta IV' },
+  { name: 'Greta III', slug: 'greta-3', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta3/great3%20(13).avif', imageAlt: 'Greta III' },
+  { name: 'Greta II', slug: 'greta-2', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta2/IMAG1619.jpg', imageAlt: 'Greta II' },
+  { name: 'Greta', slug: 'greta-1', type: '', year: '', status: 'previous' as const, imageSrc: '/images/greta1/DSC_0048.JPG', imageAlt: 'Greta' },
+];
+---
+
+<BaseLayout title="Hem">
+  <section class="max-w-5xl mx-auto px-6 pt-20 pb-16">
+    <h1 class="font-serif text-5xl md:text-6xl text-navy leading-tight">
+      Hej, jag är L-O.
+    </h1>
+    <p class="mt-6 text-lg text-gray-600 max-w-xl leading-relaxed">
+      Det här är min plats på nätet. Här fins berättelser om
+      mina båtar – alla heter Greta.
+    </p>
+  </section>
+
+  <section class="max-w-5xl mx-auto px-6 pb-24">
+    <h2 class="font-serif text-2xl text-navy mb-8">Gretorna</h2>
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+      {boats.map((boat) => <BoatCard {...boat} />)}
+    </div>
+  </section>
+</BaseLayout>

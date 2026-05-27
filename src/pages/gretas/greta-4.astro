@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const boat = {
+  name: 'Greta IV',
+  status: 'Nuvarande båt',
+  type: 'Bavaria 38',
+  year: '2003',
+  engine: 'Volvo Penta D2-55 (55 hk)',
+  length: '38 fot',
+};
+
+const images = [
+  { src: '/images/greta4/20260509_152353.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/2003-bavaria-38-sail-9954151-20250920101643327-3.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260412_133609.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260412_133627.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260412_133630.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260412_133755.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260412_133803.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260509_093513.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260509_152348.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260509_152526.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/20260510_065406.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/7477687760000107992_layout.jpg', alt: 'Greta IV' },
+  { src: '/images/greta4/333a80de-c4d4-4826-a495-bf3166754560.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/41a84879-91cd-4a65-ad77-505bdb9db82a.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/4452fe2a-fed7-452c-a2dd-1819e860730d.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/4b159ff7-65db-48ea-ad20-8833e8f8e84c.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/6232c06e-558d-493e-b2c0-5c6f5ed7b3db.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/7c3ee105-fdb7-4a30-8e5d-7084620b00db.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/9949437b-af45-433b-9ef0-c5aa10dd54d0.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/c9853e81-2e78-458e-ad39-5de515039ea9.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/ca1ce5ca-673b-4760-898e-cc3a5d9efb7d.avif', alt: 'Greta IV' },
+  { src: '/images/greta4/f1da8aad-a931-4e0c-9138-b014e579447e.avif', alt: 'Greta IV' },
+];
+---
+
+<BaseLayout title={boat.name}>
+  <article class="max-w-5xl mx-auto px-6 pt-16 pb-24">
+    <div class="mb-2">
+      <a href="/gretas/" class="text-sm text-gray-400 hover:text-navy transition-colors">
+        &larr; Alla Gretorna
+      </a>
+    </div>
+
+    <div class="flex items-baseline gap-4 mt-6">
+      <h1 class="font-serif text-4xl text-navy">{boat.name}</h1>
+      <span class="text-sm bg-sand/20 text-sand px-3 py-1 rounded-full">{boat.status}</span>
+    </div>
+
+    <Gallery images={images} heroIndex={0} />
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
+      {/* Specs */}
+      <aside>
+        <h2 class="font-serif text-xl text-navy mb-4">Fakta</h2>
+        <dl class="space-y-3 text-sm">
+          {boat.type && (
+            <>
+              <dt class="text-gray-400">Typ</dt>
+              <dd class="text-gray-800">{boat.type}</dd>
+            </>
+          )}
+          {boat.year && (
+            <>
+              <dt class="text-gray-400">År</dt>
+              <dd class="text-gray-800">{boat.year}</dd>
+            </>
+          )}
+          {boat.engine && (
+            <>
+              <dt class="text-gray-400">Motor</dt>
+              <dd class="text-gray-800">{boat.engine}</dd>
+            </>
+          )}
+          {boat.length && (
+            <>
+              <dt class="text-gray-400">Längd</dt>
+              <dd class="text-gray-800">{boat.length}</dd>
+            </>
+          )}
+        </dl>
+      </aside>
+
+      {/* History */}
+      <div class="md:col-span-2">
+        <h2 class="font-serif text-xl text-navy mb-4">Historik</h2>
+        <div class="prose prose-gray max-w-none text-gray-600 leading-relaxed">
+          <p>Berättelsen om Greta IV skrivs här.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

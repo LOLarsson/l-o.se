@@ -1,0 +1,56 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const boat = {
+  name: 'Greta',
+  status: 'Tidigare ägd',
+  type: 'Dalsbosnipa',
+  year: '1970?',
+  engine: 'Volvo Penta MD7A',
+  length: '21-fot',
+};
+
+const images = [
+  { src: '/images/greta1/DSC_0048.JPG', alt: 'Greta' },
+  { src: '/images/greta1/DSC_0139.JPG', alt: 'Greta' },
+  { src: '/images/greta1/DSC_0141.JPG', alt: 'Greta' },
+  { src: '/images/greta1/DSC_0273.JPG', alt: 'Greta' },
+];
+---
+
+<BaseLayout title={boat.name}>
+  <article class="max-w-5xl mx-auto px-6 pt-16 pb-24">
+    <div class="mb-2">
+      <a href="/gretas/" class="text-sm text-gray-400 hover:text-navy transition-colors">
+        &larr; Alla Gretorna
+      </a>
+    </div>
+
+    <div class="flex items-baseline gap-4 mt-6">
+      <h1 class="font-serif text-4xl text-navy">{boat.name}</h1>
+      <span class="text-sm text-gray-400">{boat.status}</span>
+    </div>
+
+    <Gallery images={images} heroIndex={0} />
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <aside>
+        <h2 class="font-serif text-xl text-navy mb-4">Fakta</h2>
+        <dl class="space-y-3 text-sm">
+          {boat.type && <><dt class="text-gray-400">Typ</dt><dd class="text-gray-800">{boat.type}</dd></>}
+          {boat.year && <><dt class="text-gray-400">År</dt><dd class="text-gray-800">{boat.year}</dd></>}
+          {boat.engine && <><dt class="text-gray-400">Motor</dt><dd class="text-gray-800">{boat.engine}</dd></>}
+          {boat.length && <><dt class="text-gray-400">Längd</dt><dd class="text-gray-800">{boat.length}</dd></>}
+        </dl>
+      </aside>
+
+      <div class="md:col-span-2">
+        <h2 class="font-serif text-xl text-navy mb-4">Historik</h2>
+        <div class="text-gray-600 leading-relaxed">
+          <p>Greta 21-fots Dalsbosnipa</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>

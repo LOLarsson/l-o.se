@@ -1,0 +1,61 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Gallery from '../../components/Gallery.astro';
+
+const boat = {
+  name: 'Greta II',
+  status: 'Tidigare ägd',
+  type: 'Becker 27',
+  year: '1977',
+  engine: 'Yanmar YSB8',
+  length: '27 fot',
+};
+
+const images = [
+  { src: '/images/greta2/DSC_0231.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_0295-1.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_1214.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_1215.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_1218.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_1220.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/DSC_1221.JPG', alt: 'Greta II' },
+  { src: '/images/greta2/IMAG1619.jpg', alt: 'Greta II' },
+  { src: '/images/greta2/IMG_2798.JPG', alt: 'Greta II' },
+];
+---
+
+<BaseLayout title={boat.name}>
+  <article class="max-w-5xl mx-auto px-6 pt-16 pb-24">
+    <div class="mb-2">
+      <a href="/gretas/" class="text-sm text-gray-400 hover:text-navy transition-colors">
+        &larr; Alla Gretorna
+      </a>
+    </div>
+
+    <div class="flex items-baseline gap-4 mt-6">
+      <h1 class="font-serif text-4xl text-navy">{boat.name}</h1>
+      <span class="text-sm text-gray-400">{boat.status}</span>
+    </div>
+
+    <Gallery images={images} heroIndex={7} />
+
+    <div class="mt-12 grid grid-cols-1 md:grid-cols-3 gap-12">
+      <aside>
+        <h2 class="font-serif text-xl text-navy mb-4">Fakta</h2>
+        <dl class="space-y-3 text-sm">
+          {boat.type && <><dt class="text-gray-400">Typ</dt><dd class="text-gray-800">{boat.type}</dd></>}
+          {boat.year && <><dt class="text-gray-400">År</dt><dd class="text-gray-800">{boat.year}</dd></>}
+          {boat.engine && <><dt class="text-gray-400">Motor</dt><dd class="text-gray-800">{boat.engine}</dd></>}
+          {boat.length && <><dt class="text-gray-400">Längd</dt><dd class="text-gray-800">{boat.length}</dd></>}
+        </dl>
+      </aside>
+
+      <div class="md:col-span-2">
+        <h2 class="font-serif text-xl text-navy mb-4">Historik</h2>
+        <div class="text-gray-600 leading-relaxed">
+          <p>Berättelsen om Greta II skrivs här.</p>
+        </div>
+      </div>
+    </div>
+  </article>
+</BaseLayout>
