@@ -110,10 +110,10 @@ Files are served directly by nginx from a dedicated folder – Astro does not ha
 ## Hosting & Deploy
 
 ```
-Server:   Raspberry Pi (Linux/ARM)
-Web:      nginx
-Domain:   l-o.se
-Deploy:   npm run build  →  rsync dist/ pi@l-o.se:/var/www/l-o.se/
+Server:   Raspberry Pi (hostname: webfront, Ubuntu 18.04/ARM)
+Web:      Apache2 (with Let's Encrypt SSL)
+Domain:   l-o.se  →  /var/www/l-o.se/
+Deploy:   npm run build  →  rsync dist/ l-o@webfront:/var/www/l-o.se/
 ```
 
 Run `npm run deploy` to build and deploy in one step.

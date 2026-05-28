@@ -13,11 +13,21 @@ const boats = [
 <BaseLayout title="Gretorna" description="Alla mina båtar – alla heter Greta.">
   <div class="max-w-5xl mx-auto px-6 pt-16 pb-24">
     <h1 class="font-serif text-4xl text-navy">Gretorna</h1>
-    <p class="mt-4 text-gray-500 max-w-lg">
-      Alla mina båtar har hetat Greta. Här är deras berättelser.
-    </p>
 
-    <div class="mt-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+    <div class="mt-10 mb-16 max-w-2xl border-l-2 border-sand pl-8">
+      <p class="font-serif text-xl italic text-navy leading-relaxed">
+        "Vi stod bakom dyngbrunn på Tofta och fixade när Greta kom förbi och föreslog det."
+      </p>
+      <p class="mt-6 text-gray-600 leading-relaxed">
+        Alla mina båtar heter 'Greta' efter faster Greta. Hon föreslog att min första båt skulle heta
+        så när hon såg henne första gången – jag och pappa höll på att göra iordning henne
+        efter att jag köpt henne i Ölme. Efter det har alla mina båtar hetat Greta,
+        och kommer alltid att göra så.
+      </p>
+      <p class="mt-4 font-serif text-sand text-sm tracking-wide">— Faster Greta</p>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
       {boats.map((boat) => <BoatCard {...boat} />)}
     </div>
   </div>

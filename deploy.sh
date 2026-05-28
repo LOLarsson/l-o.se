@@ -4,7 +4,7 @@ set -e
 echo "Building..."
 npm run build
 
-echo "Deploying to Raspberry Pi..."
-rsync -avz --delete dist/ pi@l-o.se:/var/www/l-o.se/
+echo "Deploying to webfront..."
+rsync -avz --delete --chmod=D755,F644 dist/ l-o@webfront:/var/www/l-o.se/
 
-echo "Done."
+echo "Done. Live at https://l-o.se"
