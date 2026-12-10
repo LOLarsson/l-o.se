@@ -110,13 +110,12 @@ Files are served directly by nginx from a dedicated folder – Astro does not ha
 ## Hosting & Deploy
 
 ```
-Server:   Raspberry Pi (hostname: webfront, Ubuntu 18.04/ARM)
-Web:      Apache2 (with Let's Encrypt SSL)
-Domain:   l-o.se  →  /var/www/l-o.se/
-Deploy:   npm run build  →  rsync dist/ l-o@webfront:/var/www/l-o.se/
+Host:     GitHub Pages (repo LOLarsson/l-o.se, public)
+Domain:   l-o.se  (public/CNAME, DNS at Loopia)
+Deploy:   push to master  →  .github/workflows/pages.yml builds Astro and publishes dist/
 ```
 
-Run `npm run deploy` to build and deploy in one step.
+The old Raspberry Pi setup (`npm run deploy`, rsync to `l-o@webfront`) is no longer the live host.
 
 ---
 
